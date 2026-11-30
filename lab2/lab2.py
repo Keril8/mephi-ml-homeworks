@@ -19,9 +19,8 @@ class CustomLinearRegression:
         self.intercept = None    # Свободный член w0
 
     def fit(self, X: np.ndarray, y: np.ndarray):
-        """
-        Обучение модели по формуле: w = (X^T * X)^(-1) * X^T * y
-        """
+        #Обучение модели по формуле: w = (X^T * X)^(-1) * X^T * y
+
         X = np.asarray(X, dtype=float)
         y = np.asarray(y, dtype=float).reshape(-1, 1)
 
@@ -37,12 +36,10 @@ class CustomLinearRegression:
             X_design = np.hstack([ones, X])
         else:
             X_design = X
-
         # Аналитическое решение нормального уравнения (OLS)
         # Используем np.linalg.pinv (псевдообратную матрицу) для вычислительной устойчивости
         # на случай мультиколлинеарности или вырожденности X^T * X
         w_optimal = np.linalg.pinv(X_design.T @ X_design) @ X_design.T @ y
-
         if self.fit_intercept:
             self.intercept = float(w_optimal[0, 0])
             self.weights = w_optimal[1:].flatten()
