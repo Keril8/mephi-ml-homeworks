@@ -3,7 +3,7 @@
 ## Практическая часть
 
 - `laptop_price_analysis.ipynb` — анализ датасета и модель регрессии для предсказания `Price_euros`.
-- `laptop_price.csv` — исходный датасет Laptop Price.
+- `laptop_price.csv` — исходный датасет Laptop Price (пока не добавлен в репозиторий; файл можно скачать по ссылке ниже).
 
 Источник датасета: https://www.kaggle.com/datasets/muhammetvarl/laptop-price
 
